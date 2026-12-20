@@ -1,6 +1,6 @@
 # k-build-publish
 
-K0900 · 包发布预检 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0900 · 包发布预检 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 包发布预检门禁，强制工作区干净、锁文件齐全、测试与形式化验证均通过且版本标签匹配 SemVer 约定后才放行发布。
 
@@ -11,7 +11,7 @@ K0900 · 包发布预检 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import build_publish;`：
 
 ```sh
-k add kense-labs/k-build-publish --version "^0.1.0"
+k add kense-labs/k-build-publish --version "^0.1.1"
 k lock
 k audit
 ```
