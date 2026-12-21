@@ -9,7 +9,7 @@ struct PublishGate {
     missing_checks: i64  = 0,
 }
 
-fn publish_diagnostic(rc: i64) -> const u8[:] {
+inline fn publish_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "dirty_worktree_or_missing_lockfile"; }
     if rc == 2 { return "tests_or_verification_not_passed"; }
@@ -17,7 +17,7 @@ fn publish_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn verify_release(clean_tree: bool, has_lock: bool, tests_ok: bool, verify_ok: bool, valid_tag: bool) -> PublishGate {
+inline fn verify_release(clean_tree: bool, has_lock: bool, tests_ok: bool, verify_ok: bool, valid_tag: bool) -> PublishGate {
     let miss = build_publish_core::count_missing(clean_tree, has_lock, tests_ok, verify_ok, valid_tag);
     if !clean_tree || !has_lock {
         return PublishGate { ok: false, rc: 1, missing_checks: miss };
